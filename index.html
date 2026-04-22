@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三菱集团官方校区网站（旗舰校区）</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        /* 浅色模式（默认） */
+        :root {
+            --bg: #f5f7fa;
+            --text: #1a237e;
+            --subtext: #546e7a;
+            --btn: #2196f3;
+            --btn-hover: #1976d2;
+            --card: #ffffff;
+        }
+
+        /* 深色模式 */
+        [data-theme="dark"] {
+            --bg: #1a1a2e;
+            --text: #ffffff;
+            --subtext: #b0b0c0;
+            --btn: #4361ee;
+            --btn-hover: #3a56d4;
+            --card: #252941;
+        }
+
+        body {
+            background-color: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* 卡片容器（装饰核心） */
+        .container {
+            background: var(--card);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--subtext);
+            margin-bottom: 35px;
+        }
+
+        .button-box {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* 按钮动态效果 */
+        .btn {
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            border-radius: 14px;
+            background-color: var(--btn);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--btn-hover);
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* 深浅切换按钮 */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: none;
+            background: var(--btn);
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <button class="theme-toggle" id="themeBtn">🌙 切换深浅模式</button>
+
+    <!-- 装饰卡片 -->
+    <div class="container">
+        <div class="title">三菱集团官方校区网站（旗舰校区）</div>
+        <div class="subtitle">欢迎进入三菱集团官方校区网站</div>
+
+        <div class="button-box">
+            <button class="btn" onclick="window.open('https://space.bilibili.com/587084035','_blank')">进入副主长B站主页</button>
+            <button class="btn" onclick="window.open('https://space.bilibili.com/491751839','_blank')">进入官方B站主页</button>
+            <button class="btn" onclick="window.open('https://www.ilanzou.com/s/wZZ6gwvw','_blank')">进入校区资源库</button>
+            <button class="btn" onclick="window.open('https://www.ilanzou.com/s/6L66gLzf','_blank')">下载校园音响播放系统</button>
+        </div>
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('themeBtn');
+        toggleBtn.addEventListener('click', () => {
+            if (document.documentElement.getAttribute('data-theme') === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                toggleBtn.textContent = "🌙 切换深浅模式";
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                toggleBtn.textContent = "☀️ 切换深浅模式";
+            }
+        });
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            if(savedTheme === 'dark'){
+                document.getElementById('themeBtn').textContent = "☀️ 切换深浅模式";
+            }
+        }
+    </script>
+</body>
+</html>
